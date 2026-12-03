@@ -1,63 +1,27 @@
-package Personaje;
+package personaje;
 
-public class Arquero extends Personaje{
-    private double punteria;
+public class Arquero extends Personaje {
+    private int punteria;
     private int flechas;
-    private int dano;
 
-    public Arquero(double punteria, int flechas){
-        super(nombre,vidaActual, vidaMaxima, nivel);
+    public Arquero(String nombre, int vidaMaxima, int nivel, int punteria, int flechas) {
+        super(nombre, vidaMaxima, nivel);
         this.punteria = punteria;
         this.flechas = flechas;
-        this.dano = dano;
-        this.nombre = nombre;
-
-    }
-    public double getPunteria(){
-        return punteria;
-    }
-    public int getFlechas(){
-        return flechas;
-    }
-    public int getDano(){
-        return dano;
     }
 
-    public void setPunteria(){
-        this.punteria = punteria;
-    }
+    public int getPunteria() { return punteria; }
+    public int getFlechas() { return flechas; }
+    public void setPunteria(int punteria) { this.punteria = punteria; }
+    public void setFlechas(int flechas) { this.flechas = flechas; }
 
-    public void setFlechas(){
-        this.flechas = flechas;
-    }
-
-    public void setDano(){
-        this.dano = dano;
-    }
-    @Override 
-    public void recibirDano(int vidaActual){
-        
-    }
-
-
-    @Override 
-    public void calcularAtaque(){
-        if(punteria -= 0){
-            System.out.println("¡Casi, estuviste cerca");
+    @Override
+    public int calcularAtaque() {
+        if (flechas > 0) {
+            flechas--;
+            return punteria + nivel;
         }
-        else if (punteria -= 30){
-            System.out.println("¡Que buena punteria, sigue así");
-        } 
-        else if (punteria -= 60){
-            System.out.println("¡Excelente, que buen tiro");
-        }
-        else (punteria += 90){
-            System.out.println("¡Fascinante!");
-        }
+        System.out.println(nombre + " no tiene flechas");
         return 0;
-    };
-
-
-
-
+    }
 }

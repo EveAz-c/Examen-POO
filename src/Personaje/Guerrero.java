@@ -1,44 +1,18 @@
-package Personaje;
+package personaje;
 
-public class Arquero extends Personaje{
+public class Guerrero extends Personaje {
     private int fuerza;
 
-    public Arquero(double punteria, int flechas){
-        super(nombre,vidaActual, vidaMaxima, nivel);
-        this.fuerza = fuerza;
-    }
-    public double getFuerza(){
-        return fuerza;
-    }
-
-
-    public void setFuerza(){
+    public Guerrero(String nombre, int vidaMaxima, int nivel, int fuerza) {
+        super(nombre, vidaMaxima, nivel);
         this.fuerza = fuerza;
     }
 
-    @Override 
-    public void recibirDano(int vidaActual){
-        
+    public int getFuerza() { return fuerza; }
+    public void setFuerza(int fuerza) { this.fuerza = fuerza; }
+
+    @Override
+    public int calcularAtaque() {
+        return fuerza + nivel;
     }
-
-
-    @Override 
-    public void calcularAtaque(){
-        if(fuerza -= 0){
-            System.out.println("¡Casi, estuviste cerca");
-        }
-        else if (fuerza  -= 30){
-            System.out.println("¡Que buena punteria, sigue así");
-        } 
-        else if (punteria -= 60){
-            System.out.println("¡Excelente, que buen tiro");
-        }
-        else (punteria += 90){
-            System.out.println("¡Fascinante!");
-        }
-        return 0;
-    };
-
- 
-
 }
